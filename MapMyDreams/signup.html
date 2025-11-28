@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up | MapMyDreams</title>
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h2>Create an Account 🌍</h2>
+      <p>Join MapMyDreams and start your journey today!</p>
+
+      <form class="auth-form" onsubmit="return handleSignup(event)">
+  <div class="input-group">
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required />
+  </div>
+
+  <div class="input-group">
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Enter your email" required />
+  </div>
+
+  <div class="input-group otp-group">
+    <label>OTP Verification</label>
+    <div class="otp-box">
+      <input type="text" id="otp" placeholder="Enter OTP" maxlength="6" required disabled />
+      <button type="button" class="otp-btn" onclick="sendOTP()">Send OTP</button>
+    </div>
+  </div>
+
+  <div class="input-group">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Create a password" required />
+  </div>
+
+  <div class="checkbox-group">
+    <input type="checkbox" id="terms" required />
+    <label for="terms">
+      I agree to the
+      <a href="terms.html" target="_blank">Terms & Conditions</a> and
+      <a href="privacy.html" target="_blank">Privacy Policy</a>.
+    </label>
+  </div>
+
+  <button type="submit" class="auth-btn">Sign Up</button>
+</form>
+
+<p class="auth-alt">
+  Already have an account? <a href="login.html">Login</a>
+</p>
+
+<script>
+function sendOTP() {
+  const email = document.getElementById("email").value;
+  if (!email) return alert("Please enter your email first!");
+  alert(`OTP sent to ${email}. (Demo mode — no actual email sent)`);
+  document.getElementById("otp").disabled = false;
+}
+
+function handleSignup(event) {
+  event.preventDefault();
+  const otp = document.getElementById("otp").value;
+  if (otp.length !== 6) return alert("Invalid OTP. Please enter a 6-digit code.");
+  if (!document.getElementById("terms").checked)
+    return alert("Please agree to the Terms & Privacy Policy.");
+  alert("✅ Signup successful!");
+  window.location.href = "home.html";
+}
+</script>
+
+    </div>
+  </div>
+
+  <script src="js/home.js"></script>
+</body>
+</html>
